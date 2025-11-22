@@ -1,0 +1,54 @@
+@model IEnumerable<FacturasWeb.Models.Empleado>
+@{
+    ViewData["Title"] = "ADMON EMPLEADOS";
+}
+
+<div class="row">
+    <div class="col-12">
+        <h2 class="mt-2">@ViewData["Title"]</h2>
+
+        <div class="page-panel">
+            <a asp-action="Create" class="btn btn-primary">+Nuevo</a>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Documento</th>
+                            <th>Telefono</th>
+                            <th>Correo</th>
+                            <th style="width:160px">ACCIONES</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Nombre</td>
+                                    <td>@item.Documento</td>
+                                    <td>@item.Telefono</td>
+                                    <td>@item.Correo</td>
+                                    <td>
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">Editar</a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Borrar</a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">No hay empleados registrados.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
